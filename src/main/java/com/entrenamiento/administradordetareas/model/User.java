@@ -1,16 +1,26 @@
 package com.entrenamiento.administradordetareas.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String email;
+    @Column(unique = true)
     private String userName;
+    private String email;
     private String password;
+    private String role;
     
-    public User(int id, String email, String userName, String password) {
+    public User(int id, String email, String userName, String password, String role) {
         this.id = id;
         this.email = email;
         this.userName = userName;
         this.password = password;
+        this.role = role;
     }
     
     public User() {
@@ -24,6 +34,10 @@ public class User {
     }
     public String getEmail() {
         return email;
+    }
+
+    public String getRole() {
+        return role;
     }
     public void setEmail(String email) {
         this.email = email;
@@ -39,6 +53,10 @@ public class User {
     }
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
     
 
